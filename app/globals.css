@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+:root {
+  --background: #EEEEEE;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-ibm-plex-sans: var(--font-ibm-plex-sans);
+  --breakpoint-bigLg: 1090px;
+}
+
+/* @media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+} */
+
+body {
+  background: var(--background);
+  font-family: var(--font-ibm-plex-sans);
+  overflow-x: hidden;
+}
+
+/* Smooth scrolling for anchor links */
+html {
+  scroll-padding-top: 50px; /* Header yüksekliği için offset */
+}
+
+/* Disable smooth scrolling — conflicts with GSAP ScrollTrigger pinning */
+
+/* ── Hero reveal canvas ───────────────────────────────────────────────────── */
+.hero {
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Pin-spacer created by GSAP — prevent marquee bleed */
+.hero-wrapper {
+  overflow: hidden;
+}
+
+.hero canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
